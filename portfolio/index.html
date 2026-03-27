@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Fascinate&family=Oswald:wght@200..700&family=Parisienne&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bevan:ital@0;1&family=Courgette&family=Gasoek+One&family=League+Gothic&family=League+Spartan:wght@100..900&family=Orbitron:wght@400..900&family=Prosto+One&family=Uncial+Antiqua&display=swap');
+    </style>
+</head>
+<body>
+    
+    <header>
+        <nav>
+            <a href="#inicio" class="start nav-link" data-section="inicio">Início</a>
+            <a href="#sobre" class="sobremim nav-link" data-section="sobre">Sobre mim</a>
+            <a href="#ferramentas" class="meusprojetos nav-link" data-section="ferramentas">Meus projetos</a>
+            <a href="#contato" class="contato nav-link" data-section="contato">Contato</a>
+        </nav>
+    </header>
+
+    <section id="inicio" style="height:140vh; position: relative;">
+        <main>
+            <div class="titulo-wrapper">
+                <img src="4-removebg-preview.png" class="deco-img deco-esquerda">
+                <h1 class="titulo">Meu portfólio</h1>
+                <img src="3-removebg-preview.png" class="deco-img deco-direita">
+            </div>
+
+            <svg class="raios" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <clipPath id="oval-clip">
+                        <ellipse cx="200" cy="255" rx="128" ry="168"/>
+                    </clipPath>
+                </defs>
+                <g id="rays-group"></g>
+                <ellipse cx="200" cy="255" rx="130" ry="170" fill="none" stroke="#FFD700" stroke-width="5" opacity="0.9"/>
+                <image href="gab.png"
+                       x="72" y="55" width="256" height="400"
+                       clip-path="url(#oval-clip)"
+                       preserveAspectRatio="xMidYMin slice"/>
+                <script>
+                    (function(){
+                        const g = document.getElementById('rays-group');
+                        const cx = 200, cy = 255;
+                        const count = 20;
+                        const outerRx = 183, outerRy = 226;
+                        const innerRx = 133, innerRy = 172;
+                        const outerRx2 = 163, outerRy2 = 203;
+                        const innerRx2 = 122, innerRy2 = 160;
+                        for(let i = 0; i < count; i++){
+                            const angle = (i / count) * Math.PI * 2;
+                            const tipX = cx + outerRx * Math.cos(angle);
+                            const tipY = cy + outerRy * Math.sin(angle);
+                            const b1x = cx + innerRx * Math.cos(angle - 0.13);
+                            const b1y = cy + innerRy * Math.sin(angle - 0.13);
+                            const b2x = cx + innerRx * Math.cos(angle + 0.13);
+                            const b2y = cy + innerRy * Math.sin(angle + 0.13);
+                            const p1 = document.createElementNS('http://www.w3.org/2000/svg','polygon');
+                            p1.setAttribute('points',`${tipX},${tipY} ${b1x},${b1y} ${b2x},${b2y}`);
+                            p1.setAttribute('fill', i%2===0 ? '#FFD700' : '#FFA500');
+                            p1.setAttribute('opacity', i%2===0 ? '0.95' : '0.9');
+                            g.appendChild(p1);
+                            const angle2 = ((i + 0.5) / count) * Math.PI * 2;
+                            const tipX2 = cx + outerRx2 * Math.cos(angle2);
+                            const tipY2 = cy + outerRy2 * Math.sin(angle2);
+                            const b3x = cx + innerRx2 * Math.cos(angle2 - 0.09);
+                            const b3y = cy + innerRy2 * Math.sin(angle2 - 0.09);
+                            const b4x = cx + innerRx2 * Math.cos(angle2 + 0.09);
+                            const b4y = cy + innerRy2 * Math.sin(angle2 + 0.09);
+                            const p2 = document.createElementNS('http://www.w3.org/2000/svg','polygon');
+                            p2.setAttribute('points',`${tipX2},${tipY2} ${b3x},${b3y} ${b4x},${b4y}`);
+                            p2.setAttribute('fill','#FFEC3D');
+                            p2.setAttribute('opacity','0.55');
+                            g.appendChild(p2);
+                        }
+                    })();
+                </script>
+            </svg>
+
+            <img src="meunome.png" class="meunome">
+            <h2 class="descriçao">
+                Estudante de 17 anos do curso técnico em informática focando em design gráfico ou digital. 
+                Meus projetos nesse portfólio reúnem criatividade e aprendizado ao longo do uso de aplicativos 
+                de edição e vetor. Espero evoluir constantemente minhas habilidades, transformando ideias em soluções visuais.
+            </h2>
+            <img src="ampulheta-removebg-preview.png" class="ampulheta">
+            <img src="Design_sem_nome-removebg-preview.png" class="constelacao">
+            <img src="strelas-removebg-preview.png" class="estrelas">
+            <h2 class="oferecer">O que eu posso oferecer</h2>
+            <h3 class="descriçao-oferecer">
+                Além da formação proporcionada pelo curso técnico em Informática, desenvolvi habilidades essenciais em design, impulsionadas também pela minha experiência como desenhista. Ao longo da minha trajetória acadêmica, realizei cursos voltados às áreas de informática e design gráfico, nos quais aprendi a utilizar ferramentas fundamentais para a comunicação visual, frequentemente aplicadas ao marketing.
+            </h3>
+        </main>
+    </section>
+
+    <section id="sobre" style="height:140vh; position: relative;">
+        <main><h1 class="sobreeu">Sobre mim</h1></main>
+        <h2 class="soft">Soft skills</h2>
+        <h3 class="descriçao2">Entre minhas soft skills, estão:
+            Comunicação, criatividade, iniciativa e trabalho em equipe.
+        </h3>
+        <h2 class="hard">Hard skills</h2>
+        <h3 class="descriçao3">
+            Minhas hard skills incluem:
+            Aplicativos de vetor - Canva, Figma, Adobe Ilustrator e Adobe express; Inglês nível B2 e pacote Office.
+        </h3>
+    </section>
+
+    <section id="ferramentas">
+        <h1 class="titulo titulo-projetos">Meus projetos</h1>
+
+        <h2 class="subtitulo-secao">Designs</h2>
+
+        <div class="carrossel-wrapper">
+            <div class="carrossel">
+                <button class="seta esquerda" id="btnVoltar" onclick="event.stopPropagation()">❮</button>
+                <div class="slides" onclick="abrirImagem(event)">
+                    <img src="Flora-removebg-preview.png" class="slide ativo"
+                         data-titulo="Flora Velas"
+                         data-desc="Loja de velas">
+                    <img src="Lambourghini Huricán.png" class="slide"
+                         data-titulo="Lamborghini Huracán"
+                         data-desc="Imagem promocional">
+                    <img src="Ballet.png" class="slide"
+                         data-titulo="50 Tons de Sapatilhas"
+                         data-desc="Postagem para Instagram">
+                    <img src="Soluções para resíduos têxteis.png" class="slide"
+                         data-titulo="Natureza em Ação"
+                         data-desc="Capa de caderno de campo — Ceará Científico 2025">
+                    <img src="Natureza em ação.png" class="slide"
+                         data-titulo="Natureza em Ação"
+                         data-desc="Logo para projeto e site — Ceará Científico 2025">
+                    <img src="Sparkup.png" class="slide"
+                         data-titulo="Sparkup Web"
+                         data-desc="Post promocional">
+                    <img src="Pindorama_books__1_.png" class="slide"
+                         data-titulo="Pindorama Audiobooks"
+                         data-desc="Logo de site e empresa fictícia">
+                </div>
+                <button class="seta direita" id="btnAvancar" onclick="event.stopPropagation()">❯</button>
+            </div>
+        </div>
+
+        <h2 class="subtitulo-secao">Participação em sites</h2>
+
+        <div class="projetos-web">
+            <a href="saude-mental/index.html" target="_blank" class="card-projeto">
+                <p>Saúde Mental</p>
+            </a>
+            <a href="memoria-em-vinil/index.html" target="_blank" class="card-projeto">
+                <p>Memória em Vinil</p>
+            </a>
+        </div>
+    </section>
+
+    <section id="contato"></section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-nome">
+                <img src="Midgard-removebg-preview.png" class="footer-logo">
+            </div>
+
+            <div class="footer-links">
+                <span class="footer-secao-titulo">Navegação</span>
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Sobre mim</a>
+                <a href="#ferramentas">Meus projetos</a>
+                <a href="#contato">Contato</a>
+            </div>
+
+            <div class="footer-contato">
+                <span class="footer-secao-titulo">Contato</span>
+                <a href="/cdn-cgi/l/email-protection#791e181b10084b494940391e14181015571a1614"><span class="__cf_email__" data-cfemail="d5b2b4b7bca4e7e5e5ec95b2b8b4bcb9fbb6bab8">[email&#160;protected]</span></a>
+                <div class="footer-redes">
+                    <a href="https://instagram.com/gabriellagomes_q_fernandes" target="_blank" title="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="www.linkedin.com/in/gabriella-gomes-81b8443b9" target="_blank" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="https://wa.me/5585989061230" target="_blank" title="WhatsApp">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Gabriella Gomes. Todos os direitos reservados.</span>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+         background:rgba(0,0,0,0.88); z-index:9999; flex-direction:row; gap:60px;
+         justify-content:center; align-items:center; padding:40px; box-sizing:border-box;">
+        <img id="lightbox-img" src="" style="border-radius:8px; object-fit:contain; max-width:60%; max-height:85%; flex-shrink:0;">
+        <div id="lightbox-caption">
+            <span id="lightbox-titulo"></span>
+            <span id="lightbox-desc"></span>
+        </div>
+        <span onclick="fecharImagem()" style="position:absolute; top:20px; right:30px;
+              font-size:44px; color:white; cursor:pointer; user-select:none;">✕</span>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script>
+        window.addEventListener("scroll", function() {
+            let header = document.querySelector("header");
+            if (window.scrollY > 50) {
+                header.classList.add("shrink");
+            } else {
+                header.classList.remove("shrink");
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", function() {
+            let index = 0;
+            const slides = document.querySelectorAll(".slide");
+            const btnAvancar = document.getElementById("btnAvancar");
+            const btnVoltar = document.getElementById("btnVoltar");
+
+            function mostrarSlide(i) {
+                slides.forEach(slide => slide.classList.remove("ativo"));
+                slides[i].classList.add("ativo");
+            }
+
+            btnAvancar.addEventListener("click", function(e) {
+                e.stopPropagation();
+                index = (index + 1) % slides.length;
+                mostrarSlide(index);
+            });
+
+            btnVoltar.addEventListener("click", function(e) {
+                e.stopPropagation();
+                index = (index - 1 + slides.length) % slides.length;
+                mostrarSlide(index);
+            });
+
+            document.getElementById("lightbox").addEventListener("click", function(e) {
+                if (e.target === this) fecharImagem();
+            });
+
+            document.addEventListener("keydown", function(e) {
+                if (e.key === "Escape") fecharImagem();
+            });
+
+            /* ===== NAV ATIVO POR SCROLL ===== */
+            const sections = document.querySelectorAll("section[id]");
+            const navLinks = document.querySelectorAll(".nav-link");
+
+            function atualizarNavAtivo() {
+                let scrollPos = window.scrollY + 120;
+                const atBottom = (window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50;
+
+                if (atBottom) {
+                    navLinks.forEach(link => link.classList.remove("nav-ativo"));
+                    const linkContato = document.querySelector('.nav-link[data-section="contato"]');
+                    if (linkContato) linkContato.classList.add("nav-ativo");
+                    return;
+                }
+
+                sections.forEach(section => {
+                    const top = section.offsetTop;
+                    const height = section.offsetHeight;
+                    const id = section.getAttribute("id");
+                    if (scrollPos >= top && scrollPos < top + height) {
+                        navLinks.forEach(link => link.classList.remove("nav-ativo"));
+                        const linkAtivo = document.querySelector(`.nav-link[data-section="${id}"]`);
+                        if (linkAtivo) linkAtivo.classList.add("nav-ativo");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", atualizarNavAtivo);
+            atualizarNavAtivo();
+        });
+
+        function abrirImagem(event) {
+            if (event.target.tagName !== "IMG") return;
+            const img = event.target;
+            const lb = document.getElementById("lightbox");
+            document.getElementById("lightbox-img").src = img.src;
+            document.getElementById("lightbox-titulo").textContent = img.dataset.titulo || "";
+            document.getElementById("lightbox-desc").textContent = img.dataset.desc || "";
+            lb.style.display = "flex";
+            lb.style.flexDirection = window.innerWidth <= 640 ? "column" : "row";
+            document.body.style.overflow = "hidden";
+        }
+
+        function fecharImagem() {
+            document.getElementById("lightbox").style.display = "none";
+            document.body.style.overflow = "";
+        }
+    </script>
+</body>
+</html>
